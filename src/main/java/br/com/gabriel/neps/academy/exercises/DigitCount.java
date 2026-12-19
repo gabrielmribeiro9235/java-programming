@@ -1,33 +1,25 @@
 package br.com.gabriel.neps.academy.exercises;
 
-import java.util.*;
+import java.util.Scanner;
 
 public class DigitCount {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        Map<Character, Integer> map = new LinkedHashMap<>();
-
-        for (int i = 0; i < 10; i++) {
-            map.put(String.valueOf(i).charAt(0), 0);
-        }
+        int[] numbers = new int[10];
 
         int n = scanner.nextInt();
 
         for (int i = 0; i < n; i++) {
-            List<Character> characterList =
-                    String.valueOf(scanner.nextInt())
-                            .chars()
-                            .mapToObj(c -> (char) c)
-                            .toList();
+            String current = String.valueOf(scanner.nextInt());
 
-            for (Character c : characterList) {
-                map.put(c, map.get(c) + 1);
+            for (Character c : current.toCharArray()) {
+                numbers[Integer.parseInt(c.toString())]++;
             }
         }
 
-        for (Map.Entry<Character, Integer> entries : map.entrySet()) {
-            System.out.printf("%c - %d\n", entries.getKey(), entries.getValue());
+        for (int i = 0; i < numbers.length; i++) {
+            System.out.printf("%d - %d\n", i, numbers[i]);
         }
     }
 }
